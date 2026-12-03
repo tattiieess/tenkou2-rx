@@ -42,11 +42,58 @@ body.ar #bgmBtn{top:calc(env(safe-area-inset-top) + 172px)}
 @keyframes pop{from{transform:scale(.6)}}
 #banner small{display:block;font-size:15px;color:var(--text);margin-top:8px;line-height:1.5}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;z-index:10}
-#start{background:linear-gradient(rgba(2,6,22,.15),rgba(2,6,22,.7) 60%)}
+#start{background:linear-gradient(rgba(2,6,22,.15),rgba(2,6,22,.7) 60%);gap:12px;justify-content:safe center;overflow-y:auto}
+#titleArt{display:flex;flex-direction:column;align-items:center}
+#titleSat{width:min(300px,76vw);image-rendering:pixelated;image-rendering:crisp-edges;margin-bottom:-6px}
+#titleCv2{display:none;width:min(330px,86vw);margin-top:-2px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 12px rgba(255,207,58,.35))}
+#tagline{font-size:14px;color:#cfe0ff;text-shadow:2px 2px 0 var(--ink)}
+#start .steps{gap:9px}
+#start .steps div{font-size:14px}
+#start .steps i{width:34px;height:34px;font-size:16px}
+/* ---- ストーリー ---- */
+#story{display:none;position:fixed;inset:0;z-index:12;background:rgba(2,6,22,.55);overflow:hidden;cursor:pointer}
+#story .skip{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:16px;width:auto;font-size:14px;padding:8px 12px;background:rgba(4,12,38,.9);box-shadow:var(--frame);color:#cfe0ff;z-index:5}
+#sNarr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 20px;text-align:center}
+#sDate{font-size:15px;color:var(--accent);letter-spacing:.06em;text-shadow:2px 2px 0 var(--ink)}
+#sRocket{width:78px;image-rendering:pixelated;margin:10px 0;animation:lift 6s linear forwards}
+@keyframes lift{from{transform:translateY(40px)}to{transform:translateY(-30px)}}
+#sRocket.shake{animation:lift 6s linear forwards,rk .08s steps(2) infinite}
+.sN{white-space:pre-line;min-height:1.75em;text-shadow:2px 2px 0 var(--ink)}
+#sN1{font-size:19px;line-height:1.75}
+#sN2{font-size:15px;line-height:1.75;color:#cfe0ff}
+#sChat{position:absolute;inset:0;display:none}
+#sPlace{position:absolute;top:calc(env(safe-area-inset-top) + 66px);left:18px;font-size:13px;color:var(--dim);text-shadow:2px 2px 0 var(--ink)}
+#sLog{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 64px);display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+#sLog .row{display:flex;gap:10px;align-items:flex-start;animation:slin .22s steps(4)}
+@keyframes slin{from{transform:translateX(-110%)}}
+#sLog .row.old{opacity:.45}
+#sLog .ico{flex:none;width:58px;height:58px;background:rgba(4,12,38,.92);box-shadow:var(--frame);display:grid;place-items:center;margin:6px 0 0 6px}
+#sLog .ico canvas{image-rendering:pixelated}
+#sLog .bub{flex:1;background:rgba(4,12,38,.92);box-shadow:var(--frame);padding:9px 12px 10px;margin:6px 6px 0 6px;text-align:left}
+#sLog .nm{font-size:12px;margin-bottom:3px}
+#sLog .tx{font-size:16px;line-height:1.6;white-space:pre-line;min-height:1.6em}
+#sLog .gs .nm{color:var(--pkt)} #sLog .tk .nm{color:var(--accent)}
+#sLog .glitch .tx{color:#b8c4dc;letter-spacing:.04em;animation:jit .12s steps(2) infinite}
+@keyframes jit{50%{transform:translateX(3px)}}
+#sLost{display:none;position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:26px;color:var(--warn);padding:8px 16px;background:rgba(40,4,14,.85);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--warn);white-space:nowrap;text-align:center;animation:blinkL .5s steps(2) infinite}
+@keyframes blinkL{50%{opacity:.55}}
+#sLost .sig{display:flex;gap:4px;align-items:flex-end;justify-content:center;margin-top:8px}
+#sLost .sig i{display:block;width:8px;background:#3a4a6a}
+#sNoise{display:none;position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px);animation:nz .15s steps(3) infinite}
+@keyframes nz{50%{background-position:0 3px;opacity:.6}}
+#story.shake{animation:rk .07s steps(2) 6}
+@keyframes rk{50%{transform:translate(4px,-3px)}}
+#sMission{display:none;position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top) + 70px);max-width:480px;margin:0 auto;background:rgba(4,12,38,.94);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--accent);padding:14px 16px;text-align:left;animation:pop .2s steps(2)}
+#sMission h3{font-weight:400;font-size:13px;color:var(--accent);letter-spacing:.2em}
+#sMission h2{font-weight:400;font-size:21px;margin:4px 0 10px;line-height:1.45}
+#sMission .steps div{font-size:14px} #sMission .steps i{width:34px;height:34px;font-size:16px}
+#sGo{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:4}
+#sGo:active{transform:translate(calc(-50% + 2px),2px)}
+#sNext{position:absolute;right:24px;bottom:calc(env(safe-area-inset-bottom) + 26px);font-size:13px;color:var(--dim);animation:blinkL 1s steps(2) infinite}
 #start h1{font-weight:400;font-size:min(42px,10.5vw);white-space:nowrap;line-height:1.2;color:#fff;letter-spacing:.04em;
   text-shadow:2px 0 0 #fff,0 2px 0 #fff,2px 2px 0 #fff,6px 6px 0 var(--ink),-2px -2px 0 var(--ink),6px -2px 0 var(--ink),-2px 6px 0 var(--ink),2px 6px 0 var(--ink),6px 2px 0 var(--ink),0 0 24px rgba(79,150,255,.55)}
 #start h1 span{color:#fff}
-#titleCv{width:min(340px,88vw);image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 14px rgba(79,150,255,.55))}
+#titleCv{width:min(300px,78vw);image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 0 14px rgba(79,150,255,.55))}
 .steps{display:flex;flex-direction:column;gap:12px;text-align:left;max-width:330px}
 .steps div{display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.45;text-shadow:2px 2px 0 var(--ink)}
 .steps i{font-style:normal;flex:none;width:40px;height:40px;display:grid;place-items:center;font-size:19px;background:rgba(4,12,38,.86);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--pink)}
@@ -91,12 +138,12 @@ button:active{transform:translate(2px,2px)}
 <div id="banner"></div>
 
 <div id="start" class="screen">
-  <h1 aria-label="てんこう2 パケットキャッチ"><span id="titleTxt"><span>てんこう2</span><br>パケットキャッチ</span><canvas id="titleCv" style="display:none"></canvas></h1>
+  <h1 aria-label="てんこう2 パケットキャッチ"><div id="titleArt"><canvas id="titleSat"></canvas><span id="titleTxt"><span>てんこう2</span><br>パケットキャッチ</span><canvas id="titleCv" style="display:none"></canvas><canvas id="titleCv2"></canvas></div></h1>
+  <div id="tagline">スマホで遊ぶ 衛星データ回収ゲーム</div>
   <div class="steps">
-    <div><i>🛰</i><span><b style="color:var(--accent)">本物のてんこう2の軌道</b>で<br>相模原の空を通るパスを再現！</span></div>
-    <div><i>📷</i><span>高解像度カメラの<b style="color:var(--pkt)">観測写真パケット</b>を<br>集めて、地球の8か所の写真を完成！</span></div>
-    <div><i>🏆</i><span>8枚そろえてミッション完了しつつ、<br><b style="color:var(--accent)">ハイスコア</b>をねらえ！</span></div>
-    <div><i>⚠️</i><span><b style="color:#b8c0d8">デブリ</b> −1　<b style="color:#ff9a3d">隕石</b> −2　<b style="color:var(--ok)">宇宙人</b> −3<br><b style="color:#ff6f8a">ハートの電波</b>でライフ回復</span></div>
+    <div><i>🛰</i><span><b style="color:var(--accent)">本物のてんこう2の軌道</b>で相模原の空を再現！</span></div>
+    <div><i>📷</i><span><b style="color:var(--pkt)">観測写真パケット</b>を集めて地球の8か所を撮影</span></div>
+    <div><i>⚠️</i><span><b style="color:#b8c0d8">デブリ</b>・<b style="color:#ff9a3d">隕石</b>・<b style="color:var(--ok)">宇宙人</b>をよけてハイスコア！</span></div>
   </div>
   <div id="live">本物のてんこう2を計算中…</div>
   <button class="primary" id="bStartAR">スマホでスタート</button>
@@ -115,6 +162,18 @@ button:active{transform:translate(2px,2px)}
   <button class="primary" id="bAgain">もう一度あそぶ</button>
 </div>
 <div id="msg"></div>
+
+<div id="story">
+  <button class="skip" id="sSkip">スキップ ▶▶</button>
+  <div id="sNarr"><div id="sDate">2025年10月26日　種子島宇宙センター</div><canvas id="sRocket"></canvas><div class="sN" id="sN1"></div><div class="sN" id="sN2"></div></div>
+  <div id="sChat"><div id="sPlace">日本大学 理工学部 地上局</div><div id="sLog"></div></div>
+  <div id="sLost">⚠ SIGNAL LOST<div class="sig"><i style="height:8px;background:var(--warn)"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:26px"></i></div></div>
+  <div id="sMission"><h3>MISSION</h3><h2>空に散らばった<br><span style="color:var(--pkt)">てんこう2のデータ</span>を<br>スキャンせよ！</h2>
+    <div class="steps"><div><i>📱</i><span>スマホを空に向けて、体ごと見回す</span></div><div><i>🎯</i><span>照準をパケットに合わせて読み取る</span></div><div><i>⚠️</i><span>デブリ・隕石・宇宙人はよける！</span></div></div></div>
+  <div id="sNext">▼ タップで次へ</div>
+  <div id="sNoise"></div>
+  <button class="primary" id="sGo">スキャン開始！</button>
+</div>
 
 <script>
 "use strict";
@@ -904,6 +963,78 @@ cv.addEventListener("pointermove",e=>{ if(!drag) return; const k=vfov/H*1.1; vie
 cv.addEventListener("pointerup",()=>drag=null);
 
 let started=false;
+// ================== ストーリー（最初の1回だけ。もう一度あそぶ時は出ない） ==================
+const DISH_SPR=sprite([
+"................","..........Y.Y...","...........Y....","..kkk...........",".kWWWkk.........",".kWBWWWkk.......",
+"..kWBBWWWk......","..kWWBBWWWk.....","...kWWWBWWk.....","....kWWWWk......",".....kkkk.......","......kGk.......",
+"......kGk.......",".....kGGGk......","....kGGGGGk.....","...kkkkkkkkk...."],{k:"#040a1e",W:"#eef3ff",B:"#9fc4ff",G:"#8a9ab8",Y:"#ffd84f"});
+const ROCKET_SPR=sprite([
+"......k......",".....kWk.....","....kWWWk....","....kWWWk....","...kWWWWWk...","...kRRRRRk...","...kWWWWWk...","...kWBBBWk...",
+"...kWWWWWk...","...kWWWWWk...","...kWWWWWk...","..kkWWWWWkk..",".kWkWWWWWkWk.",".kWkWWWWWkWk.",".kWkWWWWWkWk.",".kWkWWWWWkWk.",
+".kWkWWWWWkWk.",".kWkWWWWWkWk.",".kWkWWWWWkWk.","kWWkWWWWWkWWk","kWWkGGGGGkWWk","kkkkkkkkkkkkk",".YY.YOOOY.YY.",".OY..YOY..YO.",
+"..O..OYO..O..",".....O.O.....","......O......"],{k:"#040a1e",W:"#f4f2e8",R:"#e2553a",B:"#2f6fe0",G:"#8a9ab8",Y:"#fff3a0",O:"#ff9a3d"});
+const STORY=[
+ {k:"narr", el:"sN1", t:"日本大学理工学部が開発した\n超小型衛星「てんこう2」を乗せて\nH3ロケットが宇宙へ飛び立った。"},
+ {k:"narr", el:"sN2", t:"2026年3月、HTV-Xから放出され\n高度およそ500kmの軌道へ──"},
+ {k:"chat", who:"gs", t:"こちら地上局。\nてんこう2、応答せよ。"},
+ {k:"chat", who:"tk", t:"……こちら、てんこう2。\n観測写真パケットの送信を開始します。"},
+ {k:"chat", who:"tk", t:"ザザッ……パケ…ト……\n送……ジジッ……", glitch:true},
+ {k:"lost"},
+ {k:"chat", who:"gs", t:"通信が途切れた！？\n電波が弱すぎる……まずいな。"},
+ {k:"chat", who:"gs", t:"このままじゃ写真データが\n地上に届かない……！"},
+ {k:"chat", who:"gs", t:"こうなったら手動しかない！\nキミのスマホで空をスキャンして\nデータを直接読み取ってくれ！"},
+ {k:"mission"}];
+const ST={i:-1,on:false,typeT:null,waitT:null,el:null,full:"",pos:0,glitch:false,who:""};
+function spriteCanvas(spr,scale){ const c=document.createElement("canvas"); c.width=spr.width; c.height=spr.height; c.getContext("2d").drawImage(spr,0,0); c.style.width=spr.width*scale+"px"; c.style.height=spr.height*scale+"px"; return c; }
+function storySfx(kind,ch){
+  if(!AC) return;
+  if(kind==="type"){ if(/[\s。、…！？「」─―・]/.test(ch)) return; tone(ST.who==="tk"?1175:1568,.028,"square",.045); }
+  if(kind==="glitch"){ noise(.07,.16,"bandpass",rnd(500,3500),null,2); if(Math.random()<.5) tone(rnd(90,320),.05,"sawtooth",.06); if(Math.random()<.3) tone(rnd(1500,2600),.03,"square",.04); }
+  if(kind==="lost"){ noise(1.1,.32,"bandpass",3000,300,.8); tone(880,.1,"square",.07); tone(660,.1,"square",.07,null,.12); tone(55,.12,"square",.22,null,.95); }
+  if(kind==="launch"){ noise(3,.22,"lowpass",420,70,.7); }
+  if(kind==="go"){ [784,1047,1319].forEach((f,i)=>tone(f,.12,"square",.08,null,i*.07)); }
+}
+function stopType(){ clearInterval(ST.typeT); ST.typeT=null; if(ST.el) ST.el.textContent=ST.full; ST.el=null; }
+function typeText(el,text,glitch){
+  stopType(); clearTimeout(ST.waitT); ST.el=el; ST.full=text; ST.pos=0; ST.glitch=!!glitch; el.textContent="";
+  ST.typeT=setInterval(()=>{
+    const ch=text[ST.pos++]; el.textContent=text.slice(0,ST.pos); storySfx(glitch?"glitch":"type",ch||"");
+    if(ST.pos>=text.length){ clearInterval(ST.typeT); ST.typeT=null; ST.el=null; ST.waitT=setTimeout(storyNext,1300+text.length*18); }
+  },glitch?75:42);
+}
+function addChat(s){
+  $("sNarr").style.display="none"; $("sChat").style.display="block";
+  const log=$("sLog"); [...log.children].forEach(r=>r.classList.add("old")); while(log.children.length>=3) log.removeChild(log.firstChild);
+  const row=document.createElement("div"); row.className="row "+s.who+(s.glitch?" glitch":"");
+  row.innerHTML=`<div class="ico"></div><div class="bub"><div class="nm">${s.who==="gs"?"地上局":"てんこう2"}</div><div class="tx"></div></div>`;
+  row.querySelector(".ico").appendChild(s.who==="gs"?spriteCanvas(DISH_SPR,3):spriteCanvas(SAT_SPR,1));
+  log.appendChild(row); ST.who=s.who; typeText(row.querySelector(".tx"),s.t,s.glitch);
+}
+function storyNext(){
+  stopType(); clearTimeout(ST.waitT); if(!ST.on) return;
+  const s=STORY[++ST.i]; if(!s) return;
+  if(s.k==="narr"){ $("sNarr").style.display="flex"; ST.who="gs"; typeText($(s.el),s.t); }
+  else if(s.k==="chat") addChat(s);
+  else if(s.k==="lost"){ $("sLost").style.display="block"; $("sNoise").style.display="block"; const st=$("story"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); storySfx("lost"); buzz([80,40,160]); ST.waitT=setTimeout(storyNext,1500); }
+  else if(s.k==="mission"){ $("sLost").style.display="none"; $("sNext").style.display="none"; $("sMission").style.display="block"; $("sPlace").style.display="none"; const lg=$("sLog"); while(lg.children.length>1) lg.removeChild(lg.firstChild); [...lg.children].forEach(r=>r.classList.remove("old")); $("sGo").style.display="block"; $("sLog").style.bottom="calc(env(safe-area-inset-bottom) + 118px)"; }
+}
+function startStory(){
+  $("start").style.display="none"; audio();
+  const st=$("story"); st.style.display="block";
+  ["sChat","sLost","sNoise","sMission","sGo"].forEach(id=>$(id).style.display="none"); $("sNext").style.display="block"; $("sLog").innerHTML=""; $("sLog").style.bottom=""; $("sPlace").style.display="";
+  $("sN1").textContent=""; $("sN2").textContent="";
+  const r=$("sRocket"); r.width=ROCKET_SPR.width; r.height=ROCKET_SPR.height; r.getContext("2d").drawImage(ROCKET_SPR,0,0); r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake");
+  ST.on=true; ST.i=-1; storySfx("launch"); storyNext();
+}
+function endStory(){
+  if(!ST.on) return; ST.on=false; stopType(); clearTimeout(ST.waitT);
+  $("story").style.display="none"; begin();
+  if(mode==="pc") toast("ドラッグ（または矢印キー）で見回そう",2500);
+}
+// タップで1会話ずつ先へ（打ち込み中でも次のセリフへ進む）
+$("story").addEventListener("pointerdown",e=>{ if(!ST.on||e.target.closest("button")) return; const s=STORY[ST.i]; if(s&&s.k==="mission") return; storyNext(); });
+$("sSkip").addEventListener("click",e=>{ e.stopPropagation(); endStory(); });
+$("sGo").addEventListener("click",e=>{ e.stopPropagation(); storySfx("go"); endStory(); });
 function begin(){ $("start").style.display="none"; audio(); newGame(getBasis()); }
 requestAnimationFrame(t=>{ last=t; frame(t); });
 async function startAR(){
@@ -916,29 +1047,33 @@ async function startAR(){
     mode="ar"; camOn=false; $("camBtn").style.display="block"; document.body.classList.add("ar");
     const wait=Date.now(); while(!ori && Date.now()-wait<1500) await new Promise(r=>setTimeout(r,50));
     if(!ori){ toast("傾きセンサーが反応しません。<br>「PCであそぶ」を使ってください",4000); }
-    begin();
+    startStory();
   }catch(err){ toast("カメラ／センサーを使えませんでした<br>（"+err.message+"）<br>SafariでHTTPSのページを開いてください",4500); }
 }
 document.addEventListener("pointerdown",e=>{ if(e.target.closest&&e.target.closest("button")){ audio(); sfx.ui(); } },true);
 $("bStartAR").onclick=startAR;
 $("bgmBtn").onclick=bgmToggle;
 // タイトルを「太らせたドット文字」の絵として描く（どの端末でも同じ太さ）
-function drawTitle(){
-  const lines=["てんこう2","パケットキャッチ"], fs=16, lh=20, pad=4, cols=["#ffffff","#ffffff"];
-  const c=document.createElement("canvas"), g=c.getContext("2d"); g.font=`${fs}px "DotGothic16"`;
-  const w=Math.ceil(Math.max(...lines.map(l=>g.measureText(l).width)))+pad*2+2, hh=lh*lines.length+pad*2;
-  c.width=w; c.height=hh; g.font=`${fs}px "DotGothic16"`; g.textBaseline="top"; g.textAlign="center";
-  lines.forEach((l,i)=>{ g.fillStyle="#fff"; g.fillText(l,w/2,pad+i*lh); });
+function fatText(o,text,hex){
+  const fs=16, pad=4; const c=document.createElement("canvas"), g=c.getContext("2d"); g.font=`${fs}px "DotGothic16"`;
+  const w=Math.ceil(g.measureText(text).width)+pad*2+4, hh=fs+pad*2+3;
+  c.width=w; c.height=hh; g.font=`${fs}px "DotGothic16"`; g.textBaseline="top"; g.textAlign="center"; g.fillStyle="#fff"; g.fillText(text,w/2,pad);
   const d=g.getImageData(0,0,w,hh).data, on=new Uint8Array(w*hh), fat=new Uint8Array(w*hh);
   for(let i=0;i<w*hh;i++) on[i]=d[i*4+3]>100?1:0;
   for(let y=0;y<hh;y++) for(let x=0;x<w;x++){ const i=y*w+x; fat[i]=on[i]||(x>0&&on[i-1])||(y>0&&on[i-w])||(x>0&&y>0&&on[i-w-1])?1:0; }
-  const o=$("titleCv"); o.width=w; o.height=hh; const og=o.getContext("2d"), img=og.createImageData(w,hh);
+  o.width=w; o.height=hh; const og=o.getContext("2d"), img=og.createImageData(w,hh);
   const put=(x,y,c)=>{ if(x<0||y<0||x>=w||y>=hh) return; const i=(y*w+x)*4; img.data[i]=c[0]; img.data[i+1]=c[1]; img.data[i+2]=c[2]; img.data[i+3]=255; };
-  const ink=[4,10,30];
-  for(let y=0;y<hh;y++) for(let x=0;x<w;x++) if(fat[y*w+x]){ for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[2,2],[1,2],[2,1]]) put(x+dx,y+dy,ink); }
-  for(let y=0;y<hh;y++) for(let x=0;x<w;x++) if(fat[y*w+x]){ const line=Math.min(lines.length-1,Math.floor((y-pad)/lh)); const hex=cols[Math.max(0,line)]; put(x,y,[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)]); }
-  og.putImageData(img,0,0); o.style.display="block"; $("titleTxt").style.display="none";
+  const col=[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+  for(let y=0;y<hh;y++) for(let x=0;x<w;x++) if(fat[y*w+x]){ for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[2,2],[1,2],[2,1]]) put(x+dx,y+dy,[4,10,30]); }
+  for(let y=0;y<hh;y++) for(let x=0;x<w;x++) if(fat[y*w+x]) put(x,y,col);
+  og.putImageData(img,0,0); o.style.display="block";
 }
+function drawTitle(){ fatText($("titleCv"),"てんこう2","#ffffff"); fatText($("titleCv2"),"パケットキャッチ","#ffcf3a"); $("titleTxt").style.display="none"; }
+// タイトル上の衛星と黄色い軌跡
+(function(){ const c=$("titleSat"); c.width=150; c.height=66; const g=c.getContext("2d");
+  for(let k=0;k<3;k++) for(let t=0;t<1;t+=.004){ const x=78*(1-t)+4, y=44-Math.sin(t*2.6)*30-k*3+t*k*4, th=Math.max(1,(1-t)*(4-k)); g.fillStyle=k===1?"#fff3a0":"#ffd84f"; g.fillRect(x|0,y|0,1,th|0); }
+  g.drawImage(SAT_SPR,78,10);
+  g.fillStyle="#ffd84f"; g.fillRect(140,4,1,5); g.fillRect(138,6,5,1); g.fillStyle="#fff6c0"; g.fillRect(140,6,1,1); })();
 (document.fonts&&document.fonts.load?document.fonts.load('16px "DotGothic16"'):Promise.resolve()).then(()=>{ try{ if(document.fonts.check('16px "DotGothic16"')) drawTitle(); }catch(e){} });
 let camStream=null;
 $("camBtn").onclick=async()=>{
@@ -947,7 +1082,7 @@ $("camBtn").onclick=async()=>{
     catch(e){ toast("カメラを使えませんでした",2000); } }
   else { camOn=false; $("video").style.display="none"; toast("ドット絵の宇宙に切り替え",1200); }
 };
-$("bStartPC").onclick=()=>{ mode="pc"; view={az:180,el:15}; begin(); toast("ドラッグ（または矢印キー）で見回そう",2500); };
+$("bStartPC").onclick=()=>{ mode="pc"; view={az:180,el:15}; startStory(); };
 $("bAgain").onclick=()=>{ audio(); newGame(getBasis()); };
 </script>
 </body>
